@@ -1,20 +1,22 @@
-# git-identity
+# git-a-grip
 
-**Your Git environment, under control.**
+**Your configuration. Finally coherent.**
+
+Take control of your Git affairs.
 
 A proposed local-first Git configuration auditor and setup assistant for developers who use multiple identities, SSH accounts and commit-signing keys. Bring an existing setup or start from scratch. Inspect first, review changes, apply safely and verify what actually works.
 
 ## Project status
-Specification only. No executable, npm package or tested implementation exists yet. The name and examples below are provisional; do not run them expecting an available package.
+Specification only. No executable, npm package or tested implementation exists yet. The name is selected; the examples below describe planned behavior, not an available package. [Naming checks](docs/phase-0/NAMING.md) found no npm package metadata on 2026-12-13; no name is reserved.
 
 ## Planned usage
-- `npx git-identity doctor` — diagnose without changing configuration.
-- `npx git-identity setup` — guided setup or repair.
-- `git-identity status` — inspect identities and drift after installation.
-- `git-identity plan` / `git-identity apply` — review and apply changes separately.
+- `npx git-a-grip doctor` — diagnose without changing configuration.
+- `npx git-a-grip setup` — guided setup or repair.
+- `git-a-grip status` — inspect identities and drift after installation.
+- `git-a-grip plan` / `git-a-grip apply` — review and apply changes separately.
 
 ## What it will do
-Multiple reusable identities, directory-based rules and repository exceptions; optional SSH authentication and signing; existing configuration adoption; global ignores; safe previews, backups and rollback; static diagnostics and opt-in active verification. macOS, Linux and Windows are target platforms, not yet validated compatibility claims.
+Multiple reusable identities, directory-based rules and repository exceptions; optional SSH authentication and signing; existing configuration adoption; global ignores; safe previews, backups and rollback; static diagnostics and opt-in active verification. macOS and Linux are the 0.1.0 target platforms, not yet validated compatibility claims; Windows is deferred to 0.2.
 
 Git and SSH remain native. No telemetry, backend or account. Uninstalling the tool should not break your configuration.
 

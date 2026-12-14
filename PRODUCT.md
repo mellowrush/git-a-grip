@@ -1,6 +1,9 @@
-# Git Identity — Product specification
+# git-a-grip — Product specification
 
-Status: approved product direction; implementation details subject to validation. Target: 0.1.0. Working name: git-identity.
+Status: approved product direction; implementation details subject to validation. Target: 0.1.0. Selected name: git-a-grip.
+
+Tagline: **Your configuration. Finally coherent.**
+Supporting copy: **Take control of your Git affairs.**
 
 ## Purpose
 A local-first Git environment auditor and setup assistant, centred on identity management. Start from scratch or bring an existing environment; understand it, identify gaps, plan changes, apply safely and verify results. Experienced developers should retain control; beginners should not need to understand every Git setting before starting.
@@ -11,7 +14,7 @@ Safety over automation; explicit over magical; native Git and SSH configuration;
 ## Requirements
 | ID | Requirement |
 |---|---|
-| P01 | Inspect macOS, Linux and Windows environments, actual Git/SSH executables, versions, capabilities and configuration origins. |
+| P01 | Inspect macOS and Linux environments, actual Git/SSH executables, versions, capabilities and configuration origins. Windows is deferred to 0.2: 0.1.0 detects it and refuses to run ([ADR 0003](docs/adr/0003-platform-and-version-support.md)). |
 | P02 | Support fresh, existing, incomplete and broken configurations; adopt, extend or repair without replacing unrelated settings. |
 | P03 | Support arbitrary named identities with author name/email, optional committer overrides, optional authentication, optional signing and preferences. |
 | P04 | Map multiple directory rules to one identity; support explicit repository exceptions; report unmatched and overlapping rules. More specific directory rules win among managed rules; actual Git precedence must be verified. |
@@ -27,7 +30,7 @@ Safety over automation; explicit over magical; native Git and SSH configuration;
 | P14 | Provide standalone templates, concise practical documentation, troubleshooting and contributor guidance. |
 
 ## Scope
-Initial release includes P01–P14, npm distribution, cross-platform CI, static diagnostics, backup/rollback and active verification. Deferred: GPG management (preserve and diagnose now), provider-specific integrations, graphical/TUI interfaces, branch switching, advanced worktree management, HTTPS credential management, broad alias/editor customization. Detect bare repos, submodules and worktrees; report unsupported operations rather than silently misconfigure them.
+Initial release includes P01–P14, npm distribution, macOS/Linux CI, static diagnostics, backup/rollback and active verification. Deferred: Windows support (0.2), GPG management (preserve and diagnose now), provider-specific integrations, graphical/TUI interfaces, branch switching, advanced worktree management, HTTPS credential management, broad alias/editor customization. Detect bare repos, submodules and worktrees; report unsupported operations rather than silently misconfigure them.
 
 ## User journeys
 Fresh: inspect → create identities → map directories → optional SSH/signing → review → approve → apply → verify.
