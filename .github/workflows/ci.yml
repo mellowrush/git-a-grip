@@ -33,9 +33,9 @@ jobs:
           - name: macOS
             os: macos-latest
     steps:
-      - name: Install the distribution's Git and OpenSSH
+      - name: Install the distribution's Git and OpenSSH, and a library pnpm needs
         if: matrix.container
-        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git openssh-client
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git libatomic1 openssh-client
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
