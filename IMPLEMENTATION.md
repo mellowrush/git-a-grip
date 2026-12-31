@@ -26,7 +26,15 @@ Design review 2026-12-14: maintainer accepted ADRs 0001–0010 and the
 Windows probes from this gate. Contracts amended: PRODUCT P01, TESTING T16 and
 fixtures, CLI export/flags/exit codes, ARCHITECTURE, SECURITY, docs/TYPESCRIPT.md.
 
-Probes still required before the gate closes (no results yet):
+Probe results 2026-12-18: [decision probes](docs/phase-0/DECISION-PROBES.md) ran
+probes 1–6 on macOS, Ubuntu 22.04 and 24.04; all pass. New finding: Git 2.34.1
+writes an unsigned commit with exit 0 when the signing helper emits no signature,
+so signing verification must inspect the commit object. Confirmed 2026-12-31 by
+reading commit objects. [ADR 0006](docs/adr/0006-signing-trust-and-binding.md)
+amendment and the Git 2.34.1 / OpenSSH 8.9p1 floor (ADR 0003) accepted by
+maintainer 2026-12-31.
+
+Probes required before the gate closes (results linked above):
 1. Phase 0 probes on Ubuntu 22.04 and 24.04 to fix the Git/OpenSSH floor (ADR 0003).
 2. Typed vs on-disk case seen by Git; `gitdir:` vs `gitdir/i:` on APFS and ext4 (ADR 0004).
 3. `gitdir:` matching through symlinks to realpaths (ADR 0004).
@@ -34,7 +42,7 @@ Probes still required before the gate closes (no results yet):
 5. Git version introducing persistent `committer.*` config (ADR 0006).
 6. OpenSSH verbose "Authenticated to" line against a local `sshd` fixture (ADR 0007).
 
-- [ ] Check npm/GitHub naming and executable collision; choose supported Node/Git/SSH matrix. (Node 24/26 chosen; Git/SSH floor pending probe 1; GitHub owner availability unverified.)
+- [ ] Check npm/GitHub naming and executable collision; choose supported Node/Git/SSH matrix. (Node 24/26 chosen; Git 2.34.1 / OpenSSH 8.9p1 floor accepted 2026-12-31; GitHub owner availability unverified.)
 - [ ] Prototype native Git precedence/include semantics, committer override mechanism, signing/trust and excludes scalar behaviour. (Pending probes 2–5.)
 - [ ] Prototype safe SSH inspection including executable directives, alias ordering and authentication evidence. (Pending probe 6; Windows process/ACL moved to 0.2.)
 - [ ] Record consequential decisions and capability gaps in ADRs; revise contracts if necessary. (ADRs 0001–0010 accepted; close after probes confirm or amend them.)

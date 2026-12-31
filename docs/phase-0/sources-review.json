@@ -1,0 +1,116 @@
+{
+  "recordedAtUtc": "2026-12-13T20:51:35.693544+00:00",
+  "method": "Read-only curl HTTPS GET; HTTP statuses observed in tool output; no package installation",
+  "sources": [
+    {
+      "url": "https://raw.githubusercontent.com/git/git/master/Documentation/config.adoc",
+      "httpStatus": 200,
+      "bytes": 21667,
+      "sha256": "d6f6906c99f9dbf3614b786adc9d70fbb929c71efb94889670ace8aa213e82fc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/git/git/v2.39.5/Documentation/config.txt",
+      "httpStatus": 200,
+      "bytes": 17931,
+      "sha256": "24449890da815e0d3d9c6322af4fbb324138268d4cdc443d41db9593e67abcba"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/git/git/v2.39.5/Documentation/config/core.txt",
+      "httpStatus": 200,
+      "bytes": 34034,
+      "sha256": "f4dd80e6dd31133974eb6fee372585d5825e8d884233bebe1020aa03e24c6c36"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/git/git/v2.39.5/Documentation/config/gpg.txt",
+      "httpStatus": 200,
+      "bytes": 4053,
+      "sha256": "2cb22ccb5ed5fa7dfe77250fe9d54ab6733cc6dbcdd6c25b5c4cc5fb10aa9204"
+    },
+    {
+      "url": "https://man.openbsd.org/ssh_config",
+      "httpStatus": 200,
+      "bytes": 118737,
+      "sha256": "20dc5788d2f39a567171b9faa4229c5d456828cdd6d2b824a47b3f7a97dbf128"
+    },
+    {
+      "url": "https://man.openbsd.org/ssh-keygen",
+      "httpStatus": 200,
+      "bytes": 80284,
+      "sha256": "60f869301bf7d44e6a14a66890effd1033e2649b250f24ddd9969d010046766b"
+    },
+    {
+      "url": "https://nodejs.org/api/child_process.html",
+      "httpStatus": 200,
+      "bytes": 461466,
+      "sha256": "79620772cae21b5a428be83adf234a06fe314fc00308345472c0de6b330d4c2c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+      "httpStatus": 200,
+      "bytes": 3254,
+      "sha256": "50fe35a4df02398f741fdffbc666aceca323fcdb7f46d05af93145bf610d0049"
+    },
+    {
+      "url": "https://nodejs.org/dist/index.json",
+      "httpStatus": 200,
+      "bytes": 341328,
+      "sha256": "14a06218ecd5f75a27d942c72f45d890b6db4dc8fc28308bbb1b015ee5bbd178"
+    },
+    {
+      "url": "https://registry.npmjs.org/git-a-grip",
+      "httpStatus": 404,
+      "bytes": 21,
+      "sha256": "c8d3eae160a892e32837db3dcae515e843e5383fef52b8141940c8bcf8b6d59f"
+    }
+  ],
+  "nodeCandidates": [
+    {
+      "line": "v22",
+      "schedule": {
+        "start": "2024-04-24",
+        "lts": "2024-10-29",
+        "maintenance": "2025-10-21",
+        "end": "2027-04-30",
+        "codename": "Jod"
+      },
+      "latestObservedLts": {
+        "version": "v22.24.0",
+        "date": "2026-12-07",
+        "lts": "Jod"
+      }
+    },
+    {
+      "line": "v24",
+      "schedule": {
+        "start": "2025-05-06",
+        "lts": "2025-10-28",
+        "maintenance": "2026-10-20",
+        "end": "2028-04-30",
+        "codename": "Krypton"
+      },
+      "latestObservedLts": {
+        "version": "v24.24.0",
+        "date": "2026-12-07",
+        "lts": "Krypton"
+      }
+    },
+    {
+      "line": "v26",
+      "schedule": {
+        "start": "2026-05-05",
+        "lts": "2026-10-28",
+        "maintenance": "2027-10-20",
+        "end": "2029-04-30",
+        "codename": "Lithium"
+      },
+      "latestObservedLts": {
+        "version": "v26.15.0",
+        "date": "2026-12-07",
+        "lts": "Lithium"
+      }
+    }
+  ],
+  "npmResponse": {
+    "error": "Not found"
+  }
+}

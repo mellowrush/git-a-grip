@@ -1,0 +1,1018 @@
+[
+  {
+    "release": "22.04",
+    "image": "sha256:c545defb4f93edd9ed2613b19ba085f3800e3cef944eb215472642023cb9f015",
+    "exitCode": 0,
+    "versions": [
+      "git version 2.34.1",
+      "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022",
+      "Python 3.10.12",
+      "git 1:2.34.1-1ubuntu1.20",
+      "openssh-client 1:8.9p1-3ubuntu0.18",
+      "openssh-server 1:8.9p1-3ubuntu0.18"
+    ],
+    "runs": [
+      {
+        "probe": "probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "Linux",
+          "versions": {
+            "git": "git version 2.34.1",
+            "ssh": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022"
+          },
+          "results": [
+            {
+              "experiment": "nested includes ordered broad then narrow",
+              "passed": true,
+              "evidence": "global\tfile:<TMP>/global\tDefault\nglobal\tfile:<TMP>/broad\tBroad\nglobal\tfile:<TMP>/narrow\tNarrow\n"
+            },
+            {
+              "experiment": "specificity is not native precedence",
+              "passed": true,
+              "evidence": "reverse order selects Broad"
+            },
+            {
+              "experiment": "local then command then environment config precedence",
+              "passed": true,
+              "evidence": "local=Local; -c overrides GIT_CONFIG_COUNT=Env"
+            },
+            {
+              "experiment": "persistent committer config",
+              "passed": true,
+              "evidence": "committer.name/email supported"
+            },
+            {
+              "experiment": "environment overrides persistent committer",
+              "passed": true,
+              "evidence": "GIT_COMMITTER_NAME wins"
+            },
+            {
+              "experiment": "strict missing author fails",
+              "passed": true,
+              "evidence": "useConfigOnly prevents missing identity fallback"
+            },
+            {
+              "experiment": "excludesFile scalar",
+              "passed": true,
+              "evidence": "only a.new ignored"
+            },
+            {
+              "experiment": "SSH signed commit with file key",
+              "passed": true,
+              "evidence": "isolated empty commit, no hooks or agent"
+            },
+            {
+              "experiment": "trusted signature",
+              "passed": true,
+              "evidence": "allowed principal succeeds"
+            },
+            {
+              "experiment": "valid signature without trust fails verification",
+              "passed": true,
+              "evidence": "Good \"git\" signature with ED25519 key SHA256:c5JQ/Uq7KVl1pKEuD3yd0eAvAiSqGAT9OmQTw/Em1F0\nNo principal matched."
+            },
+            {
+              "experiment": "trust principal need not equal commit email",
+              "passed": true,
+              "evidence": "same key trusted as other@example.invalid still verifies; identity binding is a separate policy"
+            },
+            {
+              "experiment": "allowed signer namespace restricts Git trust",
+              "passed": true,
+              "evidence": "file namespace does not authorize git namespace"
+            },
+            {
+              "experiment": "revoked signing key rejected",
+              "passed": true,
+              "evidence": "public-key revocation file rejects otherwise trusted key"
+            },
+            {
+              "experiment": "allowedSignersFile is scalar",
+              "passed": true,
+              "evidence": "command-scope empty trust replaces local trust, not additive"
+            },
+            {
+              "experiment": "merged trust preserves original key",
+              "passed": true,
+              "evidence": "original signature remains trusted after adding second public key"
+            },
+            {
+              "experiment": "merged trust accepts added key",
+              "passed": true,
+              "evidence": "second key signs and verifies without replacing original trust"
+            },
+            {
+              "experiment": "replacement trust loses original key",
+              "passed": true,
+              "evidence": "second-key-only migration breaks historical first-key verification"
+            },
+            {
+              "experiment": "relative includes resolved against including file",
+              "passed": true,
+              "evidence": "relative leaf read first, outer assignment follows"
+            },
+            {
+              "experiment": "explicit config file does not expand includes by default",
+              "passed": true,
+              "evidence": "--file requires --includes for expansion"
+            },
+            {
+              "experiment": "include recursion fails rather than resolving",
+              "passed": true,
+              "evidence": "native nonzero exit; bounded by subprocess timeout"
+            },
+            {
+              "experiment": "malformed config rejected",
+              "passed": true,
+              "evidence": "native nonzero exit"
+            },
+            {
+              "experiment": "missing include silently skipped",
+              "passed": true,
+              "evidence": "missing file does not imply native config failure"
+            },
+            {
+              "experiment": "native config escaping and NUL retrieval roundtrip",
+              "passed": true,
+              "evidence": "spaces, punctuation, backslash, newline and literal shell syntax preserved as data"
+            },
+            {
+              "experiment": "space and Unicode directory include",
+              "passed": true,
+              "evidence": "literal space and Unicode in conditional section match generated gitdir"
+            },
+            {
+              "experiment": "linked checkout path does not match gitdir rule",
+              "passed": true,
+              "evidence": "linked worktree gitdir resides under primary repository .git/worktrees"
+            },
+            {
+              "experiment": "linked worktree actual gitdir matches",
+              "passed": true,
+              "evidence": "matching actual gitdir selects Narrow"
+            },
+            {
+              "experiment": "worktree scope overrides shared local",
+              "passed": true,
+              "evidence": "worktree override applies only in linked checkout; primary retains Default"
+            },
+            {
+              "experiment": "symlinked checkout still matches physical gitdir",
+              "passed": true,
+              "evidence": "physical-directory include works when invoked through symlink"
+            },
+            {
+              "experiment": "gitdir/i matches case-insensitively",
+              "passed": true,
+              "evidence": "uppercase condition matches generated repository gitdir"
+            },
+            {
+              "experiment": "gitdir is case-sensitive despite filesystem behavior",
+              "passed": true,
+              "evidence": "uppercase gitdir condition fails; use explicit case policy rather than filesystem assumption"
+            },
+            {
+              "experiment": "ignore concatenation can destroy preserved exceptions",
+              "passed": true,
+              "evidence": "appending repeated broad pattern overrides earlier negation; byte preservation is insufficient"
+            },
+            {
+              "experiment": "SSH first value and additive IdentityFile",
+              "passed": true,
+              "evidence": "User=broad; both IdentityFile entries present; no connection"
+            },
+            {
+              "experiment": "ssh -G executes Match exec",
+              "passed": true,
+              "evidence": "synthetic local marker created, no network"
+            },
+            {
+              "experiment": "SSH executable directive hidden in Include also runs",
+              "passed": true,
+              "evidence": "checking only top-level SSH config cannot establish safe evaluation"
+            },
+            {
+              "experiment": "SSH included specific alias before fallback wins",
+              "passed": true,
+              "evidence": "Include processed at its position"
+            },
+            {
+              "experiment": "SSH late Include does not override earlier user",
+              "passed": true,
+              "evidence": "first obtained User wins across included file"
+            },
+            {
+              "experiment": "ProxyCommand not executed by this ssh -G fixture",
+              "passed": true,
+              "evidence": "printed proxy configuration is not authentication evidence; Match exec remains unsafe"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "path-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "posix",
+          "git": "git version 2.34.1",
+          "worktreeConditionObserved": {
+            "ordinary": false,
+            "linked": false
+          },
+          "results": [
+            {
+              "experiment": "gitdir trailing slash matches descendants",
+              "passed": true,
+              "evidence": "directory-prefix pattern selects nested repository"
+            },
+            {
+              "experiment": "gitdir without trailing slash is exact",
+              "passed": true,
+              "evidence": "parent path without slash does not select descendant gitdir"
+            },
+            {
+              "experiment": "gitdir double-star matches nested directories",
+              "passed": true,
+              "evidence": "explicit recursive wildcard selects nested gitdir"
+            },
+            {
+              "experiment": "gitdir single-star does not cross directory separator",
+              "passed": true,
+              "evidence": "single wildcard cannot consume parent/nested"
+            },
+            {
+              "experiment": "gitdir relative pattern gets recursive prefix",
+              "passed": true,
+              "evidence": "non-absolute pattern matches below temporary root"
+            },
+            {
+              "experiment": "bare repository has no worktree-condition match",
+              "passed": true,
+              "evidence": "negative result alone does not establish worktree-condition support"
+            },
+            {
+              "experiment": "bare gitdir condition can match",
+              "passed": true,
+              "evidence": "bare repository directory itself is the gitdir"
+            },
+            {
+              "experiment": "synthetic gitlink reports superproject",
+              "passed": true,
+              "evidence": "fixture is recognized as submodule context by native Git"
+            },
+            {
+              "experiment": "absorbed submodule checkout does not select gitdir",
+              "passed": true,
+              "evidence": "checkout path differs from .git/modules/child"
+            },
+            {
+              "experiment": "absorbed submodule actual gitdir matches",
+              "passed": true,
+              "evidence": "matching actual modules gitdir selects included value"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "safety-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "Linux",
+          "machine": "aarch64",
+          "git": "git version 2.34.1",
+          "ssh": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022",
+          "results": [
+            {
+              "experiment": "strict config does not defeat author environment",
+              "passed": true,
+              "evidence": "useConfigOnly=true still permits explicit GIT_AUTHOR_* overrides"
+            },
+            {
+              "experiment": "config listing leaves synthetic fsmonitor dormant",
+              "passed": true,
+              "evidence": "narrow config enumeration did not execute configured helper in this fixture"
+            },
+            {
+              "experiment": "status executes configured fsmonitor in default hooks context",
+              "passed": true,
+              "evidence": "trusted generated helper created marker; status is not a safe generic inspection shortcut"
+            },
+            {
+              "experiment": "status with absent hooksPath completes; helper execution observed separately",
+              "passed": true,
+              "evidence": "configured fsmonitor executed=true; this outcome is specific to the tested executable"
+            },
+            {
+              "experiment": "signing failure: helper exits 0 without signature, literal key",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=0; commit written=true; gpgsig header=false; verify-commit exit=1"
+            },
+            {
+              "experiment": "signing failure: helper exits 0 without signature, key file",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=0; commit written=true; gpgsig header=false; verify-commit exit=1"
+            },
+            {
+              "experiment": "signing failure: helper exits 1, literal key",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=128; commit written=false; gpgsig header=false; verify-commit exit=None"
+            },
+            {
+              "experiment": "signing failure: helper exits 1, key file",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=128; commit written=false; gpgsig header=false; verify-commit exit=None"
+            },
+            {
+              "experiment": "connection safety flags do not disable Match exec during -G",
+              "passed": true,
+              "evidence": "BatchMode/PermitLocalCommand/ProxyCommand/KnownHostsCommand flags did not prevent marker"
+            },
+            {
+              "experiment": "SSH final pass retains first obtained user",
+              "passed": true,
+              "evidence": "projection must model multiple passes; dropping Match is not established equivalent"
+            },
+            {
+              "experiment": "unknown Git include condition is silently ignored",
+              "passed": true,
+              "evidence": "successful parsing alone is not evidence that an include capability is supported"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "decision-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "posix",
+          "git": "git version 2.34.1",
+          "observations": [
+            {
+              "experiment": "volume case-insensitive (case-swapped path exists)",
+              "observed": false,
+              "expectation": "macOS APFS default: true; Linux ext4/tmpfs: false",
+              "adr": "0004"
+            },
+            {
+              "experiment": "on-disk case path, gitdir: on-disk case",
+              "observed": true,
+              "expectation": true,
+              "adr": "0004"
+            },
+            {
+              "experiment": "on-disk case path, gitdir: swapped case",
+              "observed": false,
+              "expectation": "false (case-sensitive match)",
+              "adr": "0004"
+            },
+            {
+              "experiment": "on-disk case path, gitdir/i: swapped case",
+              "observed": true,
+              "expectation": true,
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd via symlink: absolute-git-dir reported",
+              "observed": "<TMP>/real/repo/.git",
+              "expectation": "records whether Git sees lexical or physical path",
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd via symlink, gitdir: physical path",
+              "observed": true,
+              "expectation": "true (ADR 0004 emits physical path only)",
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd via symlink, gitdir: lexical path",
+              "observed": false,
+              "expectation": "records whether lexical form also matches",
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd physical, gitdir: lexical path",
+              "observed": false,
+              "expectation": "records whether Git resolves the pattern side",
+              "adr": "0004"
+            },
+            {
+              "experiment": "git -C via symlink: absolute-git-dir reported",
+              "observed": "<TMP>/real/repo/.git",
+              "expectation": "records lexical or physical",
+              "adr": "0004"
+            },
+            {
+              "experiment": "git -C via symlink, gitdir: physical path",
+              "observed": true,
+              "expectation": true,
+              "adr": "0004"
+            },
+            {
+              "experiment": "git -C via symlink, gitdir: lexical path",
+              "observed": false,
+              "expectation": "records whether lexical form matches",
+              "adr": "0004"
+            },
+            {
+              "experiment": "shell PWD via symlink: absolute-git-dir reported",
+              "observed": "<TMP>/real/repo/.git",
+              "expectation": "records whether Git trusts lexical PWD",
+              "adr": "0004"
+            },
+            {
+              "experiment": "shell PWD via symlink, gitdir: physical path",
+              "observed": true,
+              "expectation": "true (ADR 0004 emits physical path only)",
+              "adr": "0004"
+            },
+            {
+              "experiment": "shell PWD via symlink, gitdir: lexical path",
+              "observed": true,
+              "expectation": "records whether lexical form also matches",
+              "adr": "0004"
+            },
+            {
+              "experiment": "maximum include chain depth that loads",
+              "observed": 10,
+              "expectation": "10 (believed native limit)",
+              "adr": "0008"
+            },
+            {
+              "experiment": "error beyond maximum depth",
+              "observed": "fatal: exceeded maximum include depth (10) while including\n\t<TMP>/chain/f11\nfrom\n\t<TMP>/chain/f10\nThis might be due to circular includes.",
+              "expectation": "fatal, names limit",
+              "adr": "0008"
+            },
+            {
+              "experiment": "committer.* config persists separate committer",
+              "observed": "Author Person|author@example.invalid|Committer Person|committer@example.invalid",
+              "expectation": "Author Person|author@example.invalid|Committer Person|committer@example.invalid",
+              "adr": "0006"
+            },
+            {
+              "experiment": "config --list --show-origin --show-scope -z supported",
+              "observed": true,
+              "expectation": true,
+              "adr": "0008"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "ssh-auth-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "ssh": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022",
+          "observations": [
+            {
+              "experiment": "accepted key, remote exit 0",
+              "exitCode": 0,
+              "evidence": [
+                "debug1: Server accepts key: <TMP>/good_key ED25519 SHA256:TS6jyOvCWKm1pbsb5R8cYo1J2P+qteCNk7GEnQKNv+8 explicit",
+                "Authenticated to 127.0.0.1 ([127.0.0.1]:43815) using \"publickey\"."
+              ]
+            },
+            {
+              "experiment": "accepted key, remote exit 1",
+              "exitCode": 1,
+              "evidence": [
+                "debug1: Server accepts key: <TMP>/good_key ED25519 SHA256:TS6jyOvCWKm1pbsb5R8cYo1J2P+qteCNk7GEnQKNv+8 explicit",
+                "Authenticated to 127.0.0.1 ([127.0.0.1]:43815) using \"publickey\"."
+              ]
+            },
+            {
+              "experiment": "rejected key",
+              "exitCode": 255,
+              "evidence": [
+                "<USER>@127.0.0.1: Permission denied (publickey)."
+              ]
+            },
+            {
+              "experiment": "unknown host key",
+              "exitCode": 255,
+              "evidence": [
+                "No ED25519 host key is known for [127.0.0.1]:43815 and you have requested strict checking.",
+                "Host key verification failed."
+              ]
+            }
+          ]
+        },
+        "stderr": ""
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "release": "24.04",
+    "image": "sha256:7c9d6c41b018d04e2d9108f62e04d8b7fb0ddf65f2c0964bf0f5f2b2e685eea6",
+    "exitCode": 0,
+    "versions": [
+      "git version 2.43.0",
+      "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+      "Python 3.12.3",
+      "git 1:2.43.0-1ubuntu7.5",
+      "openssh-client 1:9.6p1-3ubuntu13.20",
+      "openssh-server 1:9.6p1-3ubuntu13.20"
+    ],
+    "runs": [
+      {
+        "probe": "probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "Linux",
+          "versions": {
+            "git": "git version 2.43.0",
+            "ssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024"
+          },
+          "results": [
+            {
+              "experiment": "nested includes ordered broad then narrow",
+              "passed": true,
+              "evidence": "global\tfile:<TMP>/global\tDefault\nglobal\tfile:<TMP>/broad\tBroad\nglobal\tfile:<TMP>/narrow\tNarrow\n"
+            },
+            {
+              "experiment": "specificity is not native precedence",
+              "passed": true,
+              "evidence": "reverse order selects Broad"
+            },
+            {
+              "experiment": "local then command then environment config precedence",
+              "passed": true,
+              "evidence": "local=Local; -c overrides GIT_CONFIG_COUNT=Env"
+            },
+            {
+              "experiment": "persistent committer config",
+              "passed": true,
+              "evidence": "committer.name/email supported"
+            },
+            {
+              "experiment": "environment overrides persistent committer",
+              "passed": true,
+              "evidence": "GIT_COMMITTER_NAME wins"
+            },
+            {
+              "experiment": "strict missing author fails",
+              "passed": true,
+              "evidence": "useConfigOnly prevents missing identity fallback"
+            },
+            {
+              "experiment": "excludesFile scalar",
+              "passed": true,
+              "evidence": "only a.new ignored"
+            },
+            {
+              "experiment": "SSH signed commit with file key",
+              "passed": true,
+              "evidence": "isolated empty commit, no hooks or agent"
+            },
+            {
+              "experiment": "trusted signature",
+              "passed": true,
+              "evidence": "allowed principal succeeds"
+            },
+            {
+              "experiment": "valid signature without trust fails verification",
+              "passed": true,
+              "evidence": "Good \"git\" signature with ED25519 key SHA256:WE9LNlGLDQDG7QEu+RbruZwsvxTmsHIwRwLrnrPnnSU\nNo principal matched."
+            },
+            {
+              "experiment": "trust principal need not equal commit email",
+              "passed": true,
+              "evidence": "same key trusted as other@example.invalid still verifies; identity binding is a separate policy"
+            },
+            {
+              "experiment": "allowed signer namespace restricts Git trust",
+              "passed": true,
+              "evidence": "file namespace does not authorize git namespace"
+            },
+            {
+              "experiment": "revoked signing key rejected",
+              "passed": true,
+              "evidence": "public-key revocation file rejects otherwise trusted key"
+            },
+            {
+              "experiment": "allowedSignersFile is scalar",
+              "passed": true,
+              "evidence": "command-scope empty trust replaces local trust, not additive"
+            },
+            {
+              "experiment": "merged trust preserves original key",
+              "passed": true,
+              "evidence": "original signature remains trusted after adding second public key"
+            },
+            {
+              "experiment": "merged trust accepts added key",
+              "passed": true,
+              "evidence": "second key signs and verifies without replacing original trust"
+            },
+            {
+              "experiment": "replacement trust loses original key",
+              "passed": true,
+              "evidence": "second-key-only migration breaks historical first-key verification"
+            },
+            {
+              "experiment": "relative includes resolved against including file",
+              "passed": true,
+              "evidence": "relative leaf read first, outer assignment follows"
+            },
+            {
+              "experiment": "explicit config file does not expand includes by default",
+              "passed": true,
+              "evidence": "--file requires --includes for expansion"
+            },
+            {
+              "experiment": "include recursion fails rather than resolving",
+              "passed": true,
+              "evidence": "native nonzero exit; bounded by subprocess timeout"
+            },
+            {
+              "experiment": "malformed config rejected",
+              "passed": true,
+              "evidence": "native nonzero exit"
+            },
+            {
+              "experiment": "missing include silently skipped",
+              "passed": true,
+              "evidence": "missing file does not imply native config failure"
+            },
+            {
+              "experiment": "native config escaping and NUL retrieval roundtrip",
+              "passed": true,
+              "evidence": "spaces, punctuation, backslash, newline and literal shell syntax preserved as data"
+            },
+            {
+              "experiment": "space and Unicode directory include",
+              "passed": true,
+              "evidence": "literal space and Unicode in conditional section match generated gitdir"
+            },
+            {
+              "experiment": "linked checkout path does not match gitdir rule",
+              "passed": true,
+              "evidence": "linked worktree gitdir resides under primary repository .git/worktrees"
+            },
+            {
+              "experiment": "linked worktree actual gitdir matches",
+              "passed": true,
+              "evidence": "matching actual gitdir selects Narrow"
+            },
+            {
+              "experiment": "worktree scope overrides shared local",
+              "passed": true,
+              "evidence": "worktree override applies only in linked checkout; primary retains Default"
+            },
+            {
+              "experiment": "symlinked checkout still matches physical gitdir",
+              "passed": true,
+              "evidence": "physical-directory include works when invoked through symlink"
+            },
+            {
+              "experiment": "gitdir/i matches case-insensitively",
+              "passed": true,
+              "evidence": "uppercase condition matches generated repository gitdir"
+            },
+            {
+              "experiment": "gitdir is case-sensitive despite filesystem behavior",
+              "passed": true,
+              "evidence": "uppercase gitdir condition fails; use explicit case policy rather than filesystem assumption"
+            },
+            {
+              "experiment": "ignore concatenation can destroy preserved exceptions",
+              "passed": true,
+              "evidence": "appending repeated broad pattern overrides earlier negation; byte preservation is insufficient"
+            },
+            {
+              "experiment": "SSH first value and additive IdentityFile",
+              "passed": true,
+              "evidence": "User=broad; both IdentityFile entries present; no connection"
+            },
+            {
+              "experiment": "ssh -G executes Match exec",
+              "passed": true,
+              "evidence": "synthetic local marker created, no network"
+            },
+            {
+              "experiment": "SSH executable directive hidden in Include also runs",
+              "passed": true,
+              "evidence": "checking only top-level SSH config cannot establish safe evaluation"
+            },
+            {
+              "experiment": "SSH included specific alias before fallback wins",
+              "passed": true,
+              "evidence": "Include processed at its position"
+            },
+            {
+              "experiment": "SSH late Include does not override earlier user",
+              "passed": true,
+              "evidence": "first obtained User wins across included file"
+            },
+            {
+              "experiment": "ProxyCommand not executed by this ssh -G fixture",
+              "passed": true,
+              "evidence": "printed proxy configuration is not authentication evidence; Match exec remains unsafe"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "path-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "posix",
+          "git": "git version 2.43.0",
+          "worktreeConditionObserved": {
+            "ordinary": false,
+            "linked": false
+          },
+          "results": [
+            {
+              "experiment": "gitdir trailing slash matches descendants",
+              "passed": true,
+              "evidence": "directory-prefix pattern selects nested repository"
+            },
+            {
+              "experiment": "gitdir without trailing slash is exact",
+              "passed": true,
+              "evidence": "parent path without slash does not select descendant gitdir"
+            },
+            {
+              "experiment": "gitdir double-star matches nested directories",
+              "passed": true,
+              "evidence": "explicit recursive wildcard selects nested gitdir"
+            },
+            {
+              "experiment": "gitdir single-star does not cross directory separator",
+              "passed": true,
+              "evidence": "single wildcard cannot consume parent/nested"
+            },
+            {
+              "experiment": "gitdir relative pattern gets recursive prefix",
+              "passed": true,
+              "evidence": "non-absolute pattern matches below temporary root"
+            },
+            {
+              "experiment": "bare repository has no worktree-condition match",
+              "passed": true,
+              "evidence": "negative result alone does not establish worktree-condition support"
+            },
+            {
+              "experiment": "bare gitdir condition can match",
+              "passed": true,
+              "evidence": "bare repository directory itself is the gitdir"
+            },
+            {
+              "experiment": "synthetic gitlink reports superproject",
+              "passed": true,
+              "evidence": "fixture is recognized as submodule context by native Git"
+            },
+            {
+              "experiment": "absorbed submodule checkout does not select gitdir",
+              "passed": true,
+              "evidence": "checkout path differs from .git/modules/child"
+            },
+            {
+              "experiment": "absorbed submodule actual gitdir matches",
+              "passed": true,
+              "evidence": "matching actual modules gitdir selects included value"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "safety-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "Linux",
+          "machine": "aarch64",
+          "git": "git version 2.43.0",
+          "ssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+          "results": [
+            {
+              "experiment": "strict config does not defeat author environment",
+              "passed": true,
+              "evidence": "useConfigOnly=true still permits explicit GIT_AUTHOR_* overrides"
+            },
+            {
+              "experiment": "config listing leaves synthetic fsmonitor dormant",
+              "passed": true,
+              "evidence": "narrow config enumeration did not execute configured helper in this fixture"
+            },
+            {
+              "experiment": "status executes configured fsmonitor in default hooks context",
+              "passed": true,
+              "evidence": "trusted generated helper created marker; status is not a safe generic inspection shortcut"
+            },
+            {
+              "experiment": "status with absent hooksPath completes; helper execution observed separately",
+              "passed": true,
+              "evidence": "configured fsmonitor executed=true; this outcome is specific to the tested executable"
+            },
+            {
+              "experiment": "signing failure: helper exits 0 without signature, literal key",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=128; commit written=false; gpgsig header=false; verify-commit exit=None"
+            },
+            {
+              "experiment": "signing failure: helper exits 0 without signature, key file",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=128; commit written=false; gpgsig header=false; verify-commit exit=None"
+            },
+            {
+              "experiment": "signing failure: helper exits 1, literal key",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=128; commit written=false; gpgsig header=false; verify-commit exit=None"
+            },
+            {
+              "experiment": "signing failure: helper exits 1, key file",
+              "passed": true,
+              "evidence": "program executed; no key was generated or read; commit exit=128; commit written=false; gpgsig header=false; verify-commit exit=None"
+            },
+            {
+              "experiment": "connection safety flags do not disable Match exec during -G",
+              "passed": true,
+              "evidence": "BatchMode/PermitLocalCommand/ProxyCommand/KnownHostsCommand flags did not prevent marker"
+            },
+            {
+              "experiment": "SSH final pass retains first obtained user",
+              "passed": true,
+              "evidence": "projection must model multiple passes; dropping Match is not established equivalent"
+            },
+            {
+              "experiment": "unknown Git include condition is silently ignored",
+              "passed": true,
+              "evidence": "successful parsing alone is not evidence that an include capability is supported"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "decision-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "platform": "posix",
+          "git": "git version 2.43.0",
+          "observations": [
+            {
+              "experiment": "volume case-insensitive (case-swapped path exists)",
+              "observed": false,
+              "expectation": "macOS APFS default: true; Linux ext4/tmpfs: false",
+              "adr": "0004"
+            },
+            {
+              "experiment": "on-disk case path, gitdir: on-disk case",
+              "observed": true,
+              "expectation": true,
+              "adr": "0004"
+            },
+            {
+              "experiment": "on-disk case path, gitdir: swapped case",
+              "observed": false,
+              "expectation": "false (case-sensitive match)",
+              "adr": "0004"
+            },
+            {
+              "experiment": "on-disk case path, gitdir/i: swapped case",
+              "observed": true,
+              "expectation": true,
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd via symlink: absolute-git-dir reported",
+              "observed": "<TMP>/real/repo/.git",
+              "expectation": "records whether Git sees lexical or physical path",
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd via symlink, gitdir: physical path",
+              "observed": true,
+              "expectation": "true (ADR 0004 emits physical path only)",
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd via symlink, gitdir: lexical path",
+              "observed": false,
+              "expectation": "records whether lexical form also matches",
+              "adr": "0004"
+            },
+            {
+              "experiment": "cwd physical, gitdir: lexical path",
+              "observed": false,
+              "expectation": "records whether Git resolves the pattern side",
+              "adr": "0004"
+            },
+            {
+              "experiment": "git -C via symlink: absolute-git-dir reported",
+              "observed": "<TMP>/real/repo/.git",
+              "expectation": "records lexical or physical",
+              "adr": "0004"
+            },
+            {
+              "experiment": "git -C via symlink, gitdir: physical path",
+              "observed": true,
+              "expectation": true,
+              "adr": "0004"
+            },
+            {
+              "experiment": "git -C via symlink, gitdir: lexical path",
+              "observed": false,
+              "expectation": "records whether lexical form matches",
+              "adr": "0004"
+            },
+            {
+              "experiment": "shell PWD via symlink: absolute-git-dir reported",
+              "observed": "<TMP>/real/repo/.git",
+              "expectation": "records whether Git trusts lexical PWD",
+              "adr": "0004"
+            },
+            {
+              "experiment": "shell PWD via symlink, gitdir: physical path",
+              "observed": true,
+              "expectation": "true (ADR 0004 emits physical path only)",
+              "adr": "0004"
+            },
+            {
+              "experiment": "shell PWD via symlink, gitdir: lexical path",
+              "observed": true,
+              "expectation": "records whether lexical form also matches",
+              "adr": "0004"
+            },
+            {
+              "experiment": "maximum include chain depth that loads",
+              "observed": 10,
+              "expectation": "10 (believed native limit)",
+              "adr": "0008"
+            },
+            {
+              "experiment": "error beyond maximum depth",
+              "observed": "fatal: exceeded maximum include depth (10) while including\n\t<TMP>/chain/f11\nfrom\n\t<TMP>/chain/f10\nThis might be due to circular includes.",
+              "expectation": "fatal, names limit",
+              "adr": "0008"
+            },
+            {
+              "experiment": "committer.* config persists separate committer",
+              "observed": "Author Person|author@example.invalid|Committer Person|committer@example.invalid",
+              "expectation": "Author Person|author@example.invalid|Committer Person|committer@example.invalid",
+              "adr": "0006"
+            },
+            {
+              "experiment": "config --list --show-origin --show-scope -z supported",
+              "observed": true,
+              "expectation": true,
+              "adr": "0008"
+            }
+          ]
+        },
+        "stderr": ""
+      },
+      {
+        "probe": "ssh-auth-probe.py",
+        "exitCode": 0,
+        "stdout": {
+          "ssh": "OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024",
+          "observations": [
+            {
+              "experiment": "accepted key, remote exit 0",
+              "exitCode": 0,
+              "evidence": [
+                "debug1: Server accepts key: <TMP>/good_key ED25519 SHA256:7vBOb+6s0qJHVA7YNCrLtSdtuw6+DhQ4g5U082hllG4 explicit",
+                "Authenticated to 127.0.0.1 ([127.0.0.1]:53839) using \"publickey\"."
+              ]
+            },
+            {
+              "experiment": "accepted key, remote exit 1",
+              "exitCode": 1,
+              "evidence": [
+                "debug1: Server accepts key: <TMP>/good_key ED25519 SHA256:7vBOb+6s0qJHVA7YNCrLtSdtuw6+DhQ4g5U082hllG4 explicit",
+                "Authenticated to 127.0.0.1 ([127.0.0.1]:53839) using \"publickey\"."
+              ]
+            },
+            {
+              "experiment": "rejected key",
+              "exitCode": 255,
+              "evidence": [
+                "<USER>@127.0.0.1: Permission denied (publickey)."
+              ]
+            },
+            {
+              "experiment": "unknown host key",
+              "exitCode": 255,
+              "evidence": [
+                "No ED25519 host key is known for [127.0.0.1]:53839 and you have requested strict checking.",
+                "Host key verification failed."
+              ]
+            }
+          ]
+        },
+        "stderr": ""
+      }
+    ],
+    "stderr": ""
+  }
+]
