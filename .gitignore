@@ -6,3 +6,6 @@ SECURITY.md
 TESTING.md
 .serena
 .claude
+node_modules/
+dist/
+*.tsbuildinfo
