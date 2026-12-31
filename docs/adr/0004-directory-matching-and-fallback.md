@@ -40,5 +40,6 @@ Decisions:
   - Every inspect reports `GIT_AUTHOR_*`/`GIT_COMMITTER_*` overrides.
 
 Consequences: glob users keep their rules but unmanaged. Case and realpath
-behaviour depend on Phase 0 probes still to run (typed vs on-disk case on APFS
-and ext4; realpath matching through symlinks).
+behaviour confirmed by [decision probes](../phase-0/DECISION-PROBES.md): physical
+`gitdir:` patterns match through symlinks on every tested build, so no amendment
+is needed. Linux ran on case-sensitive overlay/tmpfs; ext4 itself is untested.

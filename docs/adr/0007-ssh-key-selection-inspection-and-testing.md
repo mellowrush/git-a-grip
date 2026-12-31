@@ -51,5 +51,6 @@ Decisions:
     inferred. 15 s timeout → unknown.
 
 Consequences: hosts with executable SSH config cannot be statically or actively
-verified in 0.1.0. Open: confirm the verbose authentication line against a local
-`sshd` fixture before relying on it.
+verified in 0.1.0. The verbose authentication line is confirmed against a
+local `sshd` fixture on every tested host
+([decision probes](../phase-0/DECISION-PROBES.md)).

@@ -21,8 +21,9 @@ Decisions:
      names file and limit; plans touching that scope blocked.
   - Pre-pass fingerprints compared after listing; change → **unknown**. TOCTOU
     gap is narrowed, not eliminated.
-  - Limits are initial and tuned by adversarial fixtures. Open: confirm Git's
-    native maximum include depth (believed 10).
+  - Limits are initial and tuned by adversarial fixtures. Git's native
+    maximum include depth is 10 on every tested build
+    ([decision probes](../phase-0/DECISION-PROBES.md)).
 - **Exit-code precedence:** `130 > 5 > 1 > 2 > 4 > 3 > 0`. JSON envelope lists
   every failure. Warnings never fail except under `--strict`, where WARN and
   unknown become 3.

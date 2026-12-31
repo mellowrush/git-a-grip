@@ -43,9 +43,9 @@ Probes required before the gate closes (results linked above):
 6. OpenSSH verbose "Authenticated to" line against a local `sshd` fixture (ADR 0007).
 
 - [ ] Check npm/GitHub naming and executable collision; choose supported Node/Git/SSH matrix. (Node 24/26 chosen; Git 2.34.1 / OpenSSH 8.9p1 floor accepted 2026-12-31; GitHub owner availability unverified.)
-- [ ] Prototype native Git precedence/include semantics, committer override mechanism, signing/trust and excludes scalar behaviour. (Pending probes 2–5.)
-- [ ] Prototype safe SSH inspection including executable directives, alias ordering and authentication evidence. (Pending probe 6; Windows process/ACL moved to 0.2.)
-- [ ] Record consequential decisions and capability gaps in ADRs; revise contracts if necessary. (ADRs 0001–0010 accepted; close after probes confirm or amend them.)
+- [x] Prototype native Git precedence/include semantics, committer override mechanism, signing/trust and excludes scalar behaviour. (Done 2026-12-31: `probe.py`, `path-probe.py`, `safety-probe.py` and `decision-probe.py` results on macOS, Ubuntu 22.04 and 24.04. ext4 itself untested; the version introducing `committer.*` not bisected.)
+- [x] Prototype safe SSH inspection including executable directives, alias ordering and authentication evidence. (Done 2026-12-31: `probe.py`, `safety-probe.py` and `ssh-auth-probe.py` results on the same hosts. Windows process/ACL moved to 0.2.)
+- [ ] Record consequential decisions and capability gaps in ADRs; revise contracts if necessary. (ADRs 0001–0010 accepted and probe-dependent items closed. Remaining: POSIX process-cancellation experiment required by ADR 0002; `--signing-test` unspecified in CLI.md.)
 
 ## 1. Foundation (P01,P11)
 - [ ] Establish strict TypeScript ESM package, npm scripts, lint/format/test and CI matrix.

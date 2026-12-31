@@ -63,6 +63,9 @@ JSON output, finding IDs and code. Decisions: ADRs 0003–0010.
 
 ## Signing and authentication
 
+- **unsigned** — commit object has no signature header. Read from the object,
+  never inferred from the commit exit code. FAIL when a signing test expected a
+  signature; valid, trusted and bound are then not evaluated.
 - **valid** — signature verifies cryptographically.
 - **trusted** — signing key is in allowed-signers under some principal.
 - **bound** — that principal equals the commit's effective **committer** email
