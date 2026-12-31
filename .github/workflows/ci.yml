@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}, Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    # Hosted Ubuntu runners carry a newer Git, so the version floor needs the stock image.
+    container: ${{ matrix.container }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [24, 26]
+        name: [Ubuntu 22.04 (floor), Ubuntu 24.04, macOS]
+        include:
+          - name: Ubuntu 22.04 (floor)
+            os: ubuntu-24.04
+            container: ubuntu:22.04
+          - name: Ubuntu 24.04
+            os: ubuntu-24.04
+          - name: macOS
+            os: macos-latest
+    steps:
+      - name: Install the distribution's Git and OpenSSH, and a library pnpm needs
+        if: matrix.container
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates git libatomic1 openssh-client
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: git --version && ssh -V
+      - name: Require the floor versions
+        if: matrix.container
+        run: git --version | grep -F 'git version 2.34.1' && ssh -V 2>&1 | grep -F 'OpenSSH_8.9p1'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  windows-refusal:
+    name: Windows refuses to run
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Expect exit 2 and an explanation
+        run: |
+          code=0
+          output=$(node dist/cli/main.js --help 2>&1) || code=$?
+          echo "$output"
+          [ "$code" -eq 2 ] && grep -qF 'not supported yet' <<<"$output"

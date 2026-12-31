@@ -1,0 +1,5 @@
+# Specification documents and recorded Phase 0 evidence keep their own formatting.
+*.md
+docs/
+dist/
+pnpm-lock.yaml

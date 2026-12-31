@@ -1,0 +1,168 @@
+{
+  "platform": "posix",
+  "git": "git version 2.39.5 (Apple Git-154)",
+  "observations": [
+    {
+      "experiment": "volume case-insensitive (case-swapped path exists)",
+      "observed": true,
+      "expectation": "macOS APFS default: true; Linux ext4/tmpfs: false",
+      "adr": "0004"
+    },
+    {
+      "experiment": "on-disk case path, gitdir: on-disk case",
+      "observed": true,
+      "expectation": true,
+      "adr": "0004"
+    },
+    {
+      "experiment": "on-disk case path, gitdir: swapped case",
+      "observed": false,
+      "expectation": "false (case-sensitive match)",
+      "adr": "0004"
+    },
+    {
+      "experiment": "on-disk case path, gitdir/i: swapped case",
+      "observed": true,
+      "expectation": true,
+      "adr": "0004"
+    },
+    {
+      "experiment": "typed swapped-case cwd: absolute-git-dir reported",
+      "observed": "<TMP>/Work/repo/.git",
+      "expectation": "records which case Git sees",
+      "adr": "0004"
+    },
+    {
+      "experiment": "typed swapped-case cwd, gitdir: on-disk case",
+      "observed": true,
+      "expectation": "if false, plain gitdir: leaks identity on case-insensitive volumes",
+      "adr": "0004"
+    },
+    {
+      "experiment": "typed swapped-case cwd, gitdir: typed case",
+      "observed": false,
+      "expectation": "records which case Git sees",
+      "adr": "0004"
+    },
+    {
+      "experiment": "typed swapped-case cwd, gitdir/i: on-disk case",
+      "observed": true,
+      "expectation": "true (gitdir/i: covers both)",
+      "adr": "0004"
+    },
+    {
+      "experiment": "shell PWD swapped case: absolute-git-dir reported",
+      "observed": "<TMP>/Work/repo/.git",
+      "expectation": "records whether Git trusts typed PWD",
+      "adr": "0004"
+    },
+    {
+      "experiment": "shell PWD swapped case, gitdir: on-disk case",
+      "observed": true,
+      "expectation": "if false, plain gitdir: leaks identity",
+      "adr": "0004"
+    },
+    {
+      "experiment": "shell PWD swapped case, gitdir/i: on-disk case",
+      "observed": true,
+      "expectation": true,
+      "adr": "0004"
+    },
+    {
+      "experiment": "git -C swapped case, gitdir: on-disk case",
+      "observed": true,
+      "expectation": "if false, plain gitdir: leaks identity",
+      "adr": "0004"
+    },
+    {
+      "experiment": "git -C swapped case, gitdir/i: on-disk case",
+      "observed": true,
+      "expectation": true,
+      "adr": "0004"
+    },
+    {
+      "experiment": "cwd via symlink: absolute-git-dir reported",
+      "observed": "<TMP>/real/repo/.git",
+      "expectation": "records whether Git sees lexical or physical path",
+      "adr": "0004"
+    },
+    {
+      "experiment": "cwd via symlink, gitdir: physical path",
+      "observed": true,
+      "expectation": "true (ADR 0004 emits physical path only)",
+      "adr": "0004"
+    },
+    {
+      "experiment": "cwd via symlink, gitdir: lexical path",
+      "observed": false,
+      "expectation": "records whether lexical form also matches",
+      "adr": "0004"
+    },
+    {
+      "experiment": "cwd physical, gitdir: lexical path",
+      "observed": false,
+      "expectation": "records whether Git resolves the pattern side",
+      "adr": "0004"
+    },
+    {
+      "experiment": "git -C via symlink: absolute-git-dir reported",
+      "observed": "<TMP>/real/repo/.git",
+      "expectation": "records lexical or physical",
+      "adr": "0004"
+    },
+    {
+      "experiment": "git -C via symlink, gitdir: physical path",
+      "observed": true,
+      "expectation": true,
+      "adr": "0004"
+    },
+    {
+      "experiment": "git -C via symlink, gitdir: lexical path",
+      "observed": false,
+      "expectation": "records whether lexical form matches",
+      "adr": "0004"
+    },
+    {
+      "experiment": "shell PWD via symlink: absolute-git-dir reported",
+      "observed": "<TMP>/real/repo/.git",
+      "expectation": "records whether Git trusts lexical PWD",
+      "adr": "0004"
+    },
+    {
+      "experiment": "shell PWD via symlink, gitdir: physical path",
+      "observed": true,
+      "expectation": "true (ADR 0004 emits physical path only)",
+      "adr": "0004"
+    },
+    {
+      "experiment": "shell PWD via symlink, gitdir: lexical path",
+      "observed": true,
+      "expectation": "records whether lexical form also matches",
+      "adr": "0004"
+    },
+    {
+      "experiment": "maximum include chain depth that loads",
+      "observed": 10,
+      "expectation": "10 (believed native limit)",
+      "adr": "0008"
+    },
+    {
+      "experiment": "error beyond maximum depth",
+      "observed": "fatal: exceeded maximum include depth (10) while including\n\t<TMP>/chain/f11\nfrom\n\t<TMP>/chain/f10\nThis might be due to circular includes.",
+      "expectation": "fatal, names limit",
+      "adr": "0008"
+    },
+    {
+      "experiment": "committer.* config persists separate committer",
+      "observed": "Author Person|author@example.invalid|Committer Person|committer@example.invalid",
+      "expectation": "Author Person|author@example.invalid|Committer Person|committer@example.invalid",
+      "adr": "0006"
+    },
+    {
+      "experiment": "config --list --show-origin --show-scope -z supported",
+      "observed": true,
+      "expectation": true,
+      "adr": "0008"
+    }
+  ]
+}

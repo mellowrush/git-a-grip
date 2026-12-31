@@ -4,6 +4,8 @@ IMPLEMENTATION.md
 PRODUCT.md
 SECURITY.md
 TESTING.md
-docs/
 .serena
 .claude
+node_modules/
+dist/
+*.tsbuildinfo

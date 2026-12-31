@@ -1,0 +1,194 @@
+{
+  "platform": "Darwin",
+  "versions": {
+    "git": "git version 2.39.5 (Apple Git-154)",
+    "ssh": "OpenSSH_10.3p1, LibreSSL 3.3.6"
+  },
+  "results": [
+    {
+      "experiment": "nested includes ordered broad then narrow",
+      "passed": true,
+      "evidence": "global\tfile:<TMP>/global\tDefault\nglobal\tfile:<TMP>/broad\tBroad\nglobal\tfile:<TMP>/narrow\tNarrow\n"
+    },
+    {
+      "experiment": "specificity is not native precedence",
+      "passed": true,
+      "evidence": "reverse order selects Broad"
+    },
+    {
+      "experiment": "local then command then environment config precedence",
+      "passed": true,
+      "evidence": "local=Local; -c overrides GIT_CONFIG_COUNT=Env"
+    },
+    {
+      "experiment": "persistent committer config",
+      "passed": true,
+      "evidence": "committer.name/email supported"
+    },
+    {
+      "experiment": "environment overrides persistent committer",
+      "passed": true,
+      "evidence": "GIT_COMMITTER_NAME wins"
+    },
+    {
+      "experiment": "strict missing author fails",
+      "passed": true,
+      "evidence": "useConfigOnly prevents missing identity fallback"
+    },
+    {
+      "experiment": "excludesFile scalar",
+      "passed": true,
+      "evidence": "only a.new ignored"
+    },
+    {
+      "experiment": "SSH signed commit with file key",
+      "passed": true,
+      "evidence": "isolated empty commit, no hooks or agent"
+    },
+    {
+      "experiment": "trusted signature",
+      "passed": true,
+      "evidence": "allowed principal succeeds"
+    },
+    {
+      "experiment": "valid signature without trust fails verification",
+      "passed": true,
+      "evidence": "git: warning: confstr() failed with code 5: couldn't get path of DARWIN_USER_TEMP_DIR; using /tmp instead\nGood \"git\" signature with ED25519 key SHA256:s5Y7tCsj/8FKS2TFfLzVPACmNWnGpxKTmPZRCH8/bOw\nNo principal matched."
+    },
+    {
+      "experiment": "trust principal need not equal commit email",
+      "passed": true,
+      "evidence": "same key trusted as other@example.invalid still verifies; identity binding is a separate policy"
+    },
+    {
+      "experiment": "allowed signer namespace restricts Git trust",
+      "passed": true,
+      "evidence": "file namespace does not authorize git namespace"
+    },
+    {
+      "experiment": "revoked signing key rejected",
+      "passed": true,
+      "evidence": "public-key revocation file rejects otherwise trusted key"
+    },
+    {
+      "experiment": "allowedSignersFile is scalar",
+      "passed": true,
+      "evidence": "command-scope empty trust replaces local trust, not additive"
+    },
+    {
+      "experiment": "merged trust preserves original key",
+      "passed": true,
+      "evidence": "original signature remains trusted after adding second public key"
+    },
+    {
+      "experiment": "merged trust accepts added key",
+      "passed": true,
+      "evidence": "second key signs and verifies without replacing original trust"
+    },
+    {
+      "experiment": "replacement trust loses original key",
+      "passed": true,
+      "evidence": "second-key-only migration breaks historical first-key verification"
+    },
+    {
+      "experiment": "relative includes resolved against including file",
+      "passed": true,
+      "evidence": "relative leaf read first, outer assignment follows"
+    },
+    {
+      "experiment": "explicit config file does not expand includes by default",
+      "passed": true,
+      "evidence": "--file requires --includes for expansion"
+    },
+    {
+      "experiment": "include recursion fails rather than resolving",
+      "passed": true,
+      "evidence": "native nonzero exit; bounded by subprocess timeout"
+    },
+    {
+      "experiment": "malformed config rejected",
+      "passed": true,
+      "evidence": "native nonzero exit"
+    },
+    {
+      "experiment": "missing include silently skipped",
+      "passed": true,
+      "evidence": "missing file does not imply native config failure"
+    },
+    {
+      "experiment": "native config escaping and NUL retrieval roundtrip",
+      "passed": true,
+      "evidence": "spaces, punctuation, backslash, newline and literal shell syntax preserved as data"
+    },
+    {
+      "experiment": "space and Unicode directory include",
+      "passed": true,
+      "evidence": "literal space and Unicode in conditional section match generated gitdir"
+    },
+    {
+      "experiment": "linked checkout path does not match gitdir rule",
+      "passed": true,
+      "evidence": "linked worktree gitdir resides under primary repository .git/worktrees"
+    },
+    {
+      "experiment": "linked worktree actual gitdir matches",
+      "passed": true,
+      "evidence": "matching actual gitdir selects Narrow"
+    },
+    {
+      "experiment": "worktree scope overrides shared local",
+      "passed": true,
+      "evidence": "worktree override applies only in linked checkout; primary retains Default"
+    },
+    {
+      "experiment": "symlinked checkout still matches physical gitdir",
+      "passed": true,
+      "evidence": "physical-directory include works when invoked through symlink"
+    },
+    {
+      "experiment": "gitdir/i matches case-insensitively",
+      "passed": true,
+      "evidence": "uppercase condition matches generated repository gitdir"
+    },
+    {
+      "experiment": "gitdir is case-sensitive despite filesystem behavior",
+      "passed": true,
+      "evidence": "uppercase gitdir condition fails; use explicit case policy rather than filesystem assumption"
+    },
+    {
+      "experiment": "ignore concatenation can destroy preserved exceptions",
+      "passed": true,
+      "evidence": "appending repeated broad pattern overrides earlier negation; byte preservation is insufficient"
+    },
+    {
+      "experiment": "SSH first value and additive IdentityFile",
+      "passed": true,
+      "evidence": "User=broad; both IdentityFile entries present; no connection"
+    },
+    {
+      "experiment": "ssh -G executes Match exec",
+      "passed": true,
+      "evidence": "synthetic local marker created, no network"
+    },
+    {
+      "experiment": "SSH executable directive hidden in Include also runs",
+      "passed": true,
+      "evidence": "checking only top-level SSH config cannot establish safe evaluation"
+    },
+    {
+      "experiment": "SSH included specific alias before fallback wins",
+      "passed": true,
+      "evidence": "Include processed at its position"
+    },
+    {
+      "experiment": "SSH late Include does not override earlier user",
+      "passed": true,
+      "evidence": "first obtained User wins across included file"
+    },
+    {
+      "experiment": "ProxyCommand not executed by this ssh -G fixture",
+      "passed": true,
+      "evidence": "printed proxy configuration is not authentication evidence; Match exec remains unsafe"
+    }
+  ]
+}

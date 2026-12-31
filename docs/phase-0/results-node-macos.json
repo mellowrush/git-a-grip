@@ -1,0 +1,6 @@
+{
+  "platform": "darwin",
+  "node": "v25.6.0",
+  "experiment": "native execFileSync preserves literal arguments without shell",
+  "passed": true
+}

@@ -1,0 +1,36 @@
+{
+  "ssh": "OpenSSH_10.3p1, LibreSSL 3.3.6",
+  "observations": [
+    {
+      "experiment": "accepted key, remote exit 0",
+      "exitCode": 0,
+      "evidence": [
+        "debug1: Server accepts key: <TMP>/good_key ED25519 SHA256:gJqeRj21p0MisYyF6U893O3m45TOCi9jc1JtFwriV7Y explicit",
+        "Authenticated to 127.0.0.1 ([127.0.0.1]:49422) using \"publickey\"."
+      ]
+    },
+    {
+      "experiment": "accepted key, remote exit 1",
+      "exitCode": 1,
+      "evidence": [
+        "debug1: Server accepts key: <TMP>/good_key ED25519 SHA256:gJqeRj21p0MisYyF6U893O3m45TOCi9jc1JtFwriV7Y explicit",
+        "Authenticated to 127.0.0.1 ([127.0.0.1]:49422) using \"publickey\"."
+      ]
+    },
+    {
+      "experiment": "rejected key",
+      "exitCode": 255,
+      "evidence": [
+        "<USER>@127.0.0.1: Permission denied (publickey)."
+      ]
+    },
+    {
+      "experiment": "unknown host key",
+      "exitCode": 255,
+      "evidence": [
+        "No ED25519 host key is known for [127.0.0.1]:49422 and you have requested strict checking.",
+        "Host key verification failed."
+      ]
+    }
+  ]
+}

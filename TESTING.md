@@ -15,7 +15,7 @@ Use Vitest provisionally; unit, native integration and CLI end-to-end tests. Iso
 - [ ] T10 Stale plans and concurrent modifications abort; rollback preserves subsequent edits (P08).
 - [ ] T11 No secrets in output, plans, exports or backups; malicious input cannot inject commands (P08,P09).
 - [ ] T12 Effective author/committer identity and strict mode verified in isolated contexts (P03,P04,P06).
-- [ ] T13 Signing verifies cryptographic signature and allowed-signers trust independently (P06,P10).
+- [ ] T13 Signing verifies cryptographic signature and allowed-signers trust independently; a commit without a signature is reported unsigned and fails the signing test even when the commit exits 0 ([ADR 0006](docs/adr/0006-signing-trust-and-binding.md)) (P06,P10).
 - [ ] T14 SSH tests report real evidence, unknown account identity and failures accurately; no implicit network (P05,P10).
 - [ ] T15 Git works after CLI removal; cleanup removes only owned entries (P13).
 - [ ] T16 macOS/Linux CI passes with spaces, Unicode, case-sensitive and case-insensitive volumes, symlinks and path differences; Windows refuses to run cleanly (P01).
@@ -27,7 +27,7 @@ Use Vitest provisionally; unit, native integration and CLI end-to-end tests. Iso
 - [ ] T22 Standalone templates and quick start tested independently of CLI (P14).
 
 ## Fixture matrix
-Fresh; single identity; multiple global files; custom HOME/XDG/env; recursive includes; malformed configs; overlapping rules; moved/missing directories; local overrides; bare/submodule/worktree; existing GPG/HTTPS; missing keys; passphrase/hardware/agent references; alias collision; SSH ordering/Match exec; existing excludes/trust; symlinked and retargeted rule paths; case-variant paths on case-insensitive volumes; checkout-path vs anchor-path identity mismatch; special/oversized/cyclic includes; allowed-signers principal change; excludes negation conflict; below-floor versions; permission denied; interrupted write; external edits; unsupported versions. For hardware/agent cases use mocks plus documented manual checks where real devices unavailable.
+Fresh; single identity; multiple global files; custom HOME/XDG/env; recursive includes; malformed configs; overlapping rules; moved/missing directories; local overrides; bare/submodule/worktree; existing GPG/HTTPS; missing keys; passphrase/hardware/agent references; alias collision; SSH ordering/Match exec; existing excludes/trust; symlinked and retargeted rule paths; case-variant paths on case-insensitive volumes; checkout-path vs anchor-path identity mismatch; special/oversized/cyclic includes; allowed-signers principal change; signing program that exits 0 without a signature; excludes negation conflict; below-floor versions; permission denied; interrupted write; external edits; unsupported versions; timed-out process with a surviving grandchild; custom signing program configured. For hardware/agent cases use mocks plus documented manual checks where real devices unavailable.
 
 ## Release gates
 All applicable acceptance checks pass; unsupported cases fail safely and are documented. Review native semantics and security controls, validate package install/uninstall and offline use. Record actual test evidence; this specification is not evidence that any tests have run.

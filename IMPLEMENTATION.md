@@ -1,49 +1,40 @@
 # Implementation roadmap
 
-Target 0.1.0; 1.0.0 after real-world validation. Implement in small reviewable increments. Each phase requires tests and documented limitations before proceeding. No application code exists in this package.
+Target 0.1.0; 1.0.0 after real-world validation. Implement in small reviewable increments. Each phase requires tests and documented limitations before proceeding.
 
 ## 0. Validate assumptions
 
-[Linux and LTS follow-up](docs/phase-0/PORTABILITY.md): Linux Git/SSH probes and
-Node 24/26 process experiments now pass. Windows native safety validation and
-unresolved architectural decisions still keep the Phase 0 gate open.
+**Closed 2026-12-31.** Decisions: ADRs 0001–0011 in [docs/adr](docs/adr/) and the
+[glossary](docs/CONTEXT.md). [ADR 0011](docs/adr/0011-phase-0-closure.md) records the
+closing decisions and accepted gaps.
 
-Latest evidence: [Phase 0 review](docs/phase-0/REVIEW.md) reruns the existing probes,
-checks official sources and adds controlled executable-directive experiments.
-Inspection boundaries are proposed in [ADR 0002](docs/adr/0002-inspection-command-boundaries.md).
-Phase 0 remains incomplete; no application implementation is authorized by this evidence.
+Supported in 0.1.0: macOS and Linux, Node 24 and 26, Git 2.34.1 and OpenSSH 8.9p1 or
+later. Windows is deferred to 0.2 (ADR 0003).
 
-Evidence: [Phase 0 findings](docs/phase-0/FINDINGS.md), reproducible native probes and
-[proposed ADR](docs/adr/0001-native-resolution-and-safe-inspection.md).
-Follow-up: [official-source and path validation](docs/phase-0/FOLLOWUP.md);
-both provisional unscoped npm names already exist. No gate is closed.
-Maintainer selected git-a-grip; [naming review](docs/phase-0/NAMING.md) records
-registry and executable checks. Local macOS checks pass; owner-specific GitHub
-availability, the supported version matrix and Linux/Windows validation remain open. Phase 0 is incomplete; the following checkboxes remain open.
+Evidence, oldest first; later reports supersede earlier ones:
+[findings](docs/phase-0/FINDINGS.md), [follow-up](docs/phase-0/FOLLOWUP.md),
+[naming](docs/phase-0/NAMING.md), [review](docs/phase-0/REVIEW.md),
+[portability](docs/phase-0/PORTABILITY.md),
+[decision probes](docs/phase-0/DECISION-PROBES.md) and
+[cancellation results](docs/phase-0/results-cancel.json).
 
-Design review 2026-12-14: maintainer accepted ADRs 0001–0010 and the
-[glossary](docs/CONTEXT.md). Windows deferred to 0.2 (ADR 0003), which removes
-Windows probes from this gate. Contracts amended: PRODUCT P01, TESTING T16 and
-fixtures, CLI export/flags/exit codes, ARCHITECTURE, SECURITY, docs/TYPESCRIPT.md.
-
-Probes still required before the gate closes (no results yet):
-1. Phase 0 probes on Ubuntu 22.04 and 24.04 to fix the Git/OpenSSH floor (ADR 0003).
-2. Typed vs on-disk case seen by Git; `gitdir:` vs `gitdir/i:` on APFS and ext4 (ADR 0004).
-3. `gitdir:` matching through symlinks to realpaths (ADR 0004).
-4. Git native maximum include depth (ADR 0008).
-5. Git version introducing persistent `committer.*` config (ADR 0006).
-6. OpenSSH verbose "Authenticated to" line against a local `sshd` fixture (ADR 0007).
-
-- [ ] Check npm/GitHub naming and executable collision; choose supported Node/Git/SSH matrix. (Node 24/26 chosen; Git/SSH floor pending probe 1; GitHub owner availability unverified.)
-- [ ] Prototype native Git precedence/include semantics, committer override mechanism, signing/trust and excludes scalar behaviour. (Pending probes 2–5.)
-- [ ] Prototype safe SSH inspection including executable directives, alias ordering and authentication evidence. (Pending probe 6; Windows process/ACL moved to 0.2.)
-- [ ] Record consequential decisions and capability gaps in ADRs; revise contracts if necessary. (ADRs 0001–0010 accepted; close after probes confirm or amend them.)
+- [x] Check npm/GitHub naming and executable collision; choose supported Node/Git/SSH matrix. (Node 24/26 chosen; Git 2.34.1 / OpenSSH 8.9p1 floor accepted 2026-12-31; GitHub owner availability not checked, moved to Phase 8 by ADR 0011.)
+- [x] Prototype native Git precedence/include semantics, committer override mechanism, signing/trust and excludes scalar behaviour. (Done 2026-12-31: `probe.py`, `path-probe.py`, `safety-probe.py` and `decision-probe.py` results on macOS, Ubuntu 22.04 and 24.04. ext4 itself untested; the version introducing `committer.*` not bisected.)
+- [x] Prototype safe SSH inspection including executable directives, alias ordering and authentication evidence. (Done 2026-12-31: `probe.py`, `safety-probe.py` and `ssh-auth-probe.py` results on the same hosts. Windows process/ACL moved to 0.2.)
+- [x] Record consequential decisions and capability gaps in ADRs; revise contracts if necessary. (ADRs 0001–0011 accepted; `--signing-test` specified in CLI.md.)
 
 ## 1. Foundation (P01,P11)
 - [ ] Establish strict TypeScript ESM package, npm scripts, lint/format/test and CI matrix.
-- [ ] Define domain types, ports, schema versions, finding IDs, error and exit-code contracts.
-- [ ] Implement platform/process/filesystem adapters and isolated test harness.
+- [x] Define domain types, ports, schema versions, finding IDs, error and exit-code contracts. (Plan and snapshot types follow with Phases 3 and 4.)
+- [x] Implement platform/process/filesystem adapters and isolated test harness.
 - [ ] Gate: native capability discovery and safe process tests pass.
+
+Status 2026-12-31: the full suite passes on macOS (Node 25.6, Git 2.39.5, OpenSSH 10.3p1).
+On Ubuntu 22.04 and 24.04 images (Node 24.24, offline) only capability discovery and
+process-group timeout were run, and both passed. The CI workflow is written but has never
+run, so the first item and the gate stay open until it passes on Node 24 and 26.
+The command allowlist (ADR 0002) is `src/application/native-commands.ts`.
+SSH signing capability is not probed; it needs a key and belongs to `--signing-test`.
 
 ## 2. Read-only inspection (P01,P02,P04,P09)
 - [ ] Discover config locations/scopes/origins, includes, repository context and environment overrides.
@@ -81,7 +72,8 @@ Probes still required before the gate closes (no results yet):
 - [ ] Standalone templates, concise README, configuration reference and troubleshooting.
 - [ ] Security review, dependency review, all TESTING.md gates, npm pack/install smoke tests.
 - [ ] Establish private vulnerability reporting, MIT licence, changelog, semantic versioning and release workflow.
+- [ ] Check GitHub owner name availability; recheck npm and executable names (ADR 0011).
 - [ ] Publish only after explicit maintainer approval; do not assume credentials or name availability.
 
-## Proposed repository layout (not scaffolded)
+## Repository layout
 Root docs and licence; src/cli, src/application, src/domain, src/infrastructure with co-located unit tests; schemas/; templates/; tests/integration, tests/e2e, tests/fixtures; docs/adr; .github/workflows. Adjust boundaries to actual complexity, avoid premature monorepo/plugin framework.
