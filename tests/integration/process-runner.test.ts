@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { access, readFile } from 'node:fs/promises';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { describe, expect, vi } from 'vitest';
@@ -15,10 +16,15 @@ const nodeScript = (script: string, overrides: Partial<ProcessRequest> = {}): Pr
   ...overrides,
 });
 
-function isAlive(pid: number): boolean {
+/**
+ * A killed process stays a zombie until its parent reaps it, which PID 1 never does in some
+ * containers. Signal 0 still succeeds then, so Linux also needs the process state.
+ */
+function isRunning(pid: number): boolean {
   try {
     process.kill(pid, 0);
-    return true;
+    if (process.platform !== 'linux') return true;
+    return !/\) Z [^)]*$/.test(readFileSync(`/proc/${String(pid)}/stat`, 'utf8'));
   } catch {
     return false;
   }
@@ -113,10 +119,10 @@ describe('stopping the process group (ADR 0011)', () => {
       nodeScript(lingerWithGrandchild(pidFile), { timeoutMs: 2_000 }),
     );
     const grandchild = await readPid(pidFile);
-    expect(isAlive(grandchild)).toBe(true);
+    expect(isRunning(grandchild)).toBe(true);
     expect(await running).toEqual({ outcome: 'timed-out' });
     await vi.waitFor(() => {
-      expect(isAlive(grandchild)).toBe(false);
+      expect(isRunning(grandchild)).toBe(false);
     });
   });
 
@@ -130,7 +136,7 @@ describe('stopping the process group (ADR 0011)', () => {
     controller.abort();
     expect(await running).toEqual({ outcome: 'cancelled' });
     await vi.waitFor(() => {
-      expect(isAlive(grandchild)).toBe(false);
+      expect(isRunning(grandchild)).toBe(false);
     });
   });
 
