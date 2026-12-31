@@ -7,7 +7,7 @@ Take control of your Git affairs.
 A proposed local-first Git configuration auditor and setup assistant for developers who use multiple identities, SSH accounts and commit-signing keys. Bring an existing setup or start from scratch. Inspect first, review changes, apply safely and verify what actually works.
 
 ## Project status
-Specification only. No executable, npm package or tested implementation exists yet. The name is selected; the examples below describe planned behavior, not an available package. [Naming checks](docs/phase-0/NAMING.md) found no npm package metadata on 2026-12-13; no name is reserved.
+Early development: the foundation (Phase 1) exists, but no command is implemented and no npm package is published. The name is selected; the examples below describe planned behavior, not an available package. [Naming checks](docs/phase-0/NAMING.md) found no npm package metadata on 2026-12-13; no name is reserved.
 
 ## Planned usage
 - `npx git-a-grip doctor` — diagnose without changing configuration.
@@ -29,4 +29,7 @@ Git and SSH remain native. No telemetry, backend or account. Uninstalling the to
 - [IMPLEMENTATION.md](IMPLEMENTATION.md): phased implementation roadmap.
 - [AGENTS.md](AGENTS.md): implementation agent instructions.
 
-Start with PRODUCT.md, then ARCHITECTURE.md and SECURITY.md. Phase 0 of IMPLEMENTATION.md is closed; implementation starts at phase 1. The intended licence is MIT; a licence file and copyright holder will be established before publication.
+Start with PRODUCT.md, then ARCHITECTURE.md and SECURITY.md. Phase 0 of IMPLEMENTATION.md is closed; phase 1 is in progress. The intended licence is MIT; a licence file and copyright holder will be established before publication.
+
+## Development
+Needs Node 24 or later and pnpm. Run `pnpm install`, then `pnpm check` for types, lint, formatting, build and tests.

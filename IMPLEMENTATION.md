@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Target 0.1.0; 1.0.0 after real-world validation. Implement in small reviewable increments. Each phase requires tests and documented limitations before proceeding. No application code exists in this package.
+Target 0.1.0; 1.0.0 after real-world validation. Implement in small reviewable increments. Each phase requires tests and documented limitations before proceeding.
 
 ## 0. Validate assumptions
 
@@ -25,9 +25,16 @@ Evidence, oldest first; later reports supersede earlier ones:
 
 ## 1. Foundation (P01,P11)
 - [ ] Establish strict TypeScript ESM package, npm scripts, lint/format/test and CI matrix.
-- [ ] Define domain types, ports, schema versions, finding IDs, error and exit-code contracts.
-- [ ] Implement platform/process/filesystem adapters and isolated test harness.
+- [x] Define domain types, ports, schema versions, finding IDs, error and exit-code contracts. (Plan and snapshot types follow with Phases 3 and 4.)
+- [x] Implement platform/process/filesystem adapters and isolated test harness.
 - [ ] Gate: native capability discovery and safe process tests pass.
+
+Status 2026-12-31: the full suite passes on macOS (Node 25.6, Git 2.39.5, OpenSSH 10.3p1).
+On Ubuntu 22.04 and 24.04 images (Node 24.24, offline) only capability discovery and
+process-group timeout were run, and both passed. The CI workflow is written but has never
+run, so the first item and the gate stay open until it passes on Node 24 and 26.
+The command allowlist (ADR 0002) is `src/application/native-commands.ts`.
+SSH signing capability is not probed; it needs a key and belongs to `--signing-test`.
 
 ## 2. Read-only inspection (P01,P02,P04,P09)
 - [ ] Discover config locations/scopes/origins, includes, repository context and environment overrides.
@@ -68,5 +75,5 @@ Evidence, oldest first; later reports supersede earlier ones:
 - [ ] Check GitHub owner name availability; recheck npm and executable names (ADR 0011).
 - [ ] Publish only after explicit maintainer approval; do not assume credentials or name availability.
 
-## Proposed repository layout (not scaffolded)
+## Repository layout
 Root docs and licence; src/cli, src/application, src/domain, src/infrastructure with co-located unit tests; schemas/; templates/; tests/integration, tests/e2e, tests/fixtures; docs/adr; .github/workflows. Adjust boundaries to actual complexity, avoid premature monorepo/plugin framework.
