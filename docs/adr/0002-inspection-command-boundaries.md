@@ -1,7 +1,7 @@
 # ADR 0002: Operation-specific inspection boundaries
 
 Status: accepted by maintainer 2026-12-14 (proposed 2026-12-13). Bounds set in
-ADR 0008; SSH static-only inspection in ADR 0007; Windows deferred by ADR 0003.
+ADR 0008; process cancellation in ADR 0011; SSH static-only inspection in ADR 0007; Windows deferred by ADR 0003.
 The per-command allowlist itself is still to be written during Phase 1.
 
 Context: [Phase 0 review](../phase-0/REVIEW.md) demonstrates that Git status can

@@ -1,0 +1,50 @@
+[
+  {
+    "platform": "darwin",
+    "node": "v25.6.0",
+    "results": [
+      {
+        "experiment": "killing only the direct child leaves the grandchild running",
+        "passed": true,
+        "helperAlive": false,
+        "grandchildAlive": true
+      },
+      {
+        "experiment": "group SIGTERM then SIGKILL stops helper and grandchild",
+        "passed": true,
+        "helperAlive": false,
+        "grandchildAlive": false
+      },
+      {
+        "experiment": "grandchild in its own session escapes group kill",
+        "passed": true,
+        "helperAlive": false,
+        "grandchildAlive": true
+      }
+    ]
+  },
+  {
+    "platform": "linux",
+    "node": "v24.24.0",
+    "results": [
+      {
+        "experiment": "killing only the direct child leaves the grandchild running",
+        "passed": true,
+        "helperAlive": false,
+        "grandchildAlive": true
+      },
+      {
+        "experiment": "group SIGTERM then SIGKILL stops helper and grandchild",
+        "passed": true,
+        "helperAlive": false,
+        "grandchildAlive": false
+      },
+      {
+        "experiment": "grandchild in its own session escapes group kill",
+        "passed": true,
+        "helperAlive": false,
+        "grandchildAlive": true
+      }
+    ]
+  }
+]

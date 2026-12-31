@@ -29,4 +29,4 @@ Git and SSH remain native. No telemetry, backend or account. Uninstalling the to
 - [IMPLEMENTATION.md](IMPLEMENTATION.md): phased implementation roadmap.
 - [AGENTS.md](AGENTS.md): implementation agent instructions.
 
-Start with PRODUCT.md, then ARCHITECTURE.md and SECURITY.md. Implementation starts at phase 0 of IMPLEMENTATION.md. The intended licence is MIT; a licence file and copyright holder will be established before publication.
+Start with PRODUCT.md, then ARCHITECTURE.md and SECURITY.md. Phase 0 of IMPLEMENTATION.md is closed; implementation starts at phase 1. The intended licence is MIT; a licence file and copyright holder will be established before publication.

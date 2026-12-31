@@ -80,5 +80,5 @@ fixed this was not bisected.
 
 Probes 1–6 now have results. On 2026-12-31 the maintainer accepted the floor of
 Git 2.34.1 / OpenSSH 8.9p1 (ADR 0003) and the ADR 0006 amendment covering the
-22.04 signing behaviour. Still open: bisecting the `committer.*` version
-(optional) and GitHub owner name availability.
+22.04 signing behaviour. The gate closed the same day; see
+[ADR 0011](../adr/0011-phase-0-closure.md) for the remaining decisions.
